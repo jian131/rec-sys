@@ -61,3 +61,9 @@ desktop.ini
 
 # ─── Speckit scratch files ────────────────────────────────────
 _MConverter.eu_*.md
+# ─── Speckit / VS Code agent framework (không thuộc đồ án) ──────────
+.specify/
+specs/
+.github/agents/
+.github/prompts/
+.vscode/
