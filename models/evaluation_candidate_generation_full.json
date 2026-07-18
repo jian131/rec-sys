@@ -1,0 +1,171 @@
+{
+  "generated_at": "2026-05-30T10:28:15.929596+00:00",
+  "mode": "read_only_candidate_generation_best_validation_no_db_writes",
+  "config": {
+    "sample_users": 10000,
+    "random_state": 42,
+    "test_size": 0.2,
+    "relevance_threshold": 8.0,
+    "preset": "hybrid_popularity",
+    "min_users_for_promotion": 10000,
+    "max_global_coverage_drop": 0.1
+  },
+  "stable_baseline": {
+    "anime": {
+      "precision_at_10": 0.0673,
+      "coverage": 0.3529,
+      "ndcg_at_10": null
+    },
+    "movie": {
+      "precision_at_10": 0.0174,
+      "coverage": 0.5833,
+      "ndcg_at_10": null
+    },
+    "global": {
+      "precision_at_10": 0.0445,
+      "coverage": 0.341,
+      "ndcg_at_10": null
+    }
+  },
+  "cohorts": {
+    "anime": {
+      "key": "anime",
+      "label": "Anime / MAL",
+      "config": {
+        "strategy": "union_multi_source",
+        "candidate_pool": 500,
+        "max_seeds": 5,
+        "alpha": 0.7,
+        "rerank_preset": "hybrid_popularity"
+      },
+      "data": {
+        "ratings": 1000000,
+        "users": 28613,
+        "rated_titles": 2503,
+        "test_ratings": 200000,
+        "candidate_titles": 3001,
+        "eligible_users": 22984,
+        "users_requested": 10000,
+        "users_evaluated": 9827,
+        "skipped_no_seed": 173,
+        "skipped_no_candidates": 0
+      },
+      "metrics": {
+        "evaluated_users": 9827,
+        "unique_recommended_titles": 367,
+        "coverage": 0.12229256914361879,
+        "diversity_at_10": 0.9631321868321604,
+        "novelty_at_10": 7.389183249148797,
+        "precision_at_5": 0.1566907499745599,
+        "recall_at_5": 0.19055244234550225,
+        "hitrate_at_5": 0.5191818459346698,
+        "ndcg_at_5": 0.23249946012033348,
+        "map_at_5": 0.16628531935823007,
+        "precision_at_10": 0.11928360639055663,
+        "recall_at_10": 0.28340181756159405,
+        "hitrate_at_10": 0.6554390963671517,
+        "ndcg_at_10": 0.2514360056940787,
+        "map_at_10": 0.16169528500016772
+      },
+      "runtime_seconds": 259.44678380000005
+    },
+    "movie": {
+      "key": "movie",
+      "label": "Movie / ML-25M",
+      "config": {
+        "strategy": "union_multi_source",
+        "candidate_pool": 500,
+        "max_seeds": 10,
+        "alpha": 0.7,
+        "rerank_preset": "hybrid_popularity"
+      },
+      "data": {
+        "ratings": 1000000,
+        "users": 26855,
+        "rated_titles": 2369,
+        "test_ratings": 200000,
+        "candidate_titles": 3849,
+        "eligible_users": 19359,
+        "users_requested": 10000,
+        "users_evaluated": 9838,
+        "skipped_no_seed": 162,
+        "skipped_no_candidates": 0
+      },
+      "metrics": {
+        "evaluated_users": 9838,
+        "unique_recommended_titles": 817,
+        "coverage": 0.21226292543517797,
+        "diversity_at_10": 1.0113132750559126,
+        "novelty_at_10": 9.97635711576508,
+        "precision_at_5": 0.03533238463102257,
+        "recall_at_5": 0.027305734519331104,
+        "hitrate_at_5": 0.13651148607440536,
+        "ndcg_at_5": 0.04553977369772657,
+        "map_at_5": 0.028222849043391715,
+        "precision_at_10": 0.027810530595649523,
+        "recall_at_10": 0.04061304901587746,
+        "hitrate_at_10": 0.18845293758894086,
+        "ndcg_at_10": 0.04556800893640472,
+        "map_at_10": 0.023839233549616107
+      },
+      "runtime_seconds": 246.65448859999924
+    }
+  },
+  "global": {
+    "key": "global",
+    "label": "Global / Candidate Generation",
+    "config": {
+      "strategy": "domain_composite_union_multi_source",
+      "anime": {
+        "strategy": "union_multi_source",
+        "candidate_pool": 500,
+        "max_seeds": 5,
+        "alpha": 0.7,
+        "rerank_preset": "hybrid_popularity"
+      },
+      "movie": {
+        "strategy": "union_multi_source",
+        "candidate_pool": 500,
+        "max_seeds": 10,
+        "alpha": 0.7,
+        "rerank_preset": "hybrid_popularity"
+      }
+    },
+    "data": {
+      "test_ratings": 400000,
+      "candidate_titles": 9689,
+      "users_requested": 20000,
+      "users_evaluated": 19665
+    },
+    "metrics": {
+      "evaluated_users": 19665,
+      "unique_recommended_titles": 1184,
+      "coverage": 0.12220043348126741,
+      "diversity_at_10": 0.9872362064581596,
+      "novelty_at_10": 8.68349377545294,
+      "precision_at_5": 0.09597762522247648,
+      "recall_at_5": 0.10888343082280345,
+      "hitrate_at_5": 0.3277396389524536,
+      "ndcg_at_5": 0.13896732714166035,
+      "map_at_5": 0.09721547023759038,
+      "precision_at_10": 0.07352148487159929,
+      "recall_at_10": 0.16193952898021802,
+      "hitrate_at_10": 0.42181540808543094,
+      "ndcg_at_10": 0.14844442918240838,
+      "map_at_10": 0.09272870304387346
+    },
+    "runtime_seconds": 506.1012723999993
+  },
+  "promotion_decision": {
+    "promoted": false,
+    "movie_relative_p10_improvement": 0.5983063560718117,
+    "global_p10_delta": 0.029021484871599293,
+    "anime_p10_delta": 0.05198360639055663,
+    "global_coverage_delta": -0.2187995665187326,
+    "sample_large_enough": true,
+    "reasons": [
+      "Global coverage drops by -21.88%, exceeding allowed 10.00%."
+    ]
+  },
+  "total_runtime_seconds": 510.2255135000014
+}

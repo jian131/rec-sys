@@ -1,11 +1,3 @@
-"""
-etl/extract_jikan.py
---------------------
-Thu thập anime từ Jikan API (MyAnimeList) qua nhiều endpoint.
-Trả về list raw dict chưa qua transform.
-Rate limit: 3 req/s — dùng sleep(1) giữa mỗi request.
-"""
-
 import os
 import time
 
@@ -17,7 +9,6 @@ def _get_base() -> str:
 
 
 def _fetch_page(url: str, params: dict, retries: int = 3) -> list:
-    """Gọi một trang API với retry khi gặp lỗi mạng hoặc 5xx."""
     for attempt in range(1, retries + 1):
         try:
             r = requests.get(url, params=params, timeout=15)
@@ -36,7 +27,6 @@ def _fetch_page(url: str, params: dict, retries: int = 3) -> list:
 
 
 def fetch_top_anime(pages: int = 10) -> list[dict]:
-    """Fetch top anime theo score từ Jikan, tối đa `pages` trang."""
     base = _get_base()
     results = []
     print(f"  [Jikan] Bắt đầu fetch {pages} trang top anime...")
@@ -52,7 +42,6 @@ def fetch_top_anime(pages: int = 10) -> list[dict]:
 
 
 def fetch_anime_by_status(status: str, pages: int = 20) -> list[dict]:
-    """Fetch anime theo status ('airing' hoặc 'complete') từ Jikan."""
     base = _get_base()
     results = []
     print(f"  [Jikan] Bắt đầu fetch {pages} trang anime status={status}...")
@@ -71,11 +60,6 @@ def fetch_anime_by_status(status: str, pages: int = 20) -> list[dict]:
 
 
 def fetch_seasons_anime(max_seasons: int = 60) -> list[dict]:
-    """
-    Fetch anime từ các mùa lịch sử (past seasons) qua Jikan.
-    Bước 1: Gọi /seasons để lấy danh sách mùa có sẵn.
-    Bước 2: Gọi /seasons/{year}/{season} cho từng mùa (mới nhất trước).
-    """
     base = _get_base()
     results = []
 
@@ -125,7 +109,6 @@ def fetch_seasons_anime(max_seasons: int = 60) -> list[dict]:
 
 
 def fetch_anime_by_type(anime_type: str, pages: int = 20) -> list[dict]:
-    """Fetch anime theo type ('movie', 'ova', 'ona', 'special') từ Jikan."""
     base = _get_base()
     results = []
     print(f"  [Jikan] Bắt đầu fetch {pages} trang anime type={anime_type}...")

@@ -1,0 +1,451 @@
+{
+  "generated_at": "2026-05-30T08:26:25.108928+00:00",
+  "mode": "read_only_audit_no_db_writes_no_schema_changes_no_catalog_import",
+  "inputs": {
+    "links_csv": "C:\\Users\\User\\OneDrive\\Documents\\VSCode\\rec-sys\\data\\raw\\ml-25m\\links.csv",
+    "movies_csv": "C:\\Users\\User\\OneDrive\\Documents\\VSCode\\rec-sys\\data\\raw\\ml-25m\\movies.csv",
+    "ratings_csv": "C:\\Users\\User\\OneDrive\\Documents\\VSCode\\rec-sys\\data\\raw\\ml-25m\\ratings.csv",
+    "warehouse_query": "SELECT title_id, source_id, primary_title\n    FROM dim_titles\n    WHERE title_type = 'MOVIE'"
+  },
+  "counts": {
+    "warehouse_movie_rows": 3872,
+    "ml25m_movies_rows": 62423,
+    "ml25m_links_rows": 62423,
+    "ml25m_links_rows_with_tmdb_id": 62316,
+    "matched_warehouse_movies_via_tmdb_id": 2412,
+    "matched_ml25m_movies_via_tmdb_id": 2414,
+    "scanned_ratings_rows": 25000095,
+    "mappable_ratings_rows": 12515005,
+    "distinct_users_in_mappable_ratings": 162527,
+    "distinct_rated_movies_mappable": 2414,
+    "ratings_per_matched_movie_count_stats": {
+      "min": 1,
+      "avg": 5184.3434,
+      "max": 81491
+    },
+    "rating_value_stats_raw_0_5_to_5": {
+      "min": 0.5,
+      "avg": 3.842612,
+      "max": 5.0
+    }
+  },
+  "rates": {
+    "match_rate_on_warehouse_movie_rows": 0.622934,
+    "match_rate_on_ml25m_links_with_tmdb_id": 0.038738,
+    "mappable_rating_rate_over_scanned": 0.500598
+  },
+  "top20_matched_movies_by_rating_count": [
+    {
+      "movieId": 356,
+      "title_id": 258,
+      "tmdbId": "13",
+      "imdbId": "0109830",
+      "movielens_title": "Forrest Gump (1994)",
+      "warehouse_title": "Forrest Gump",
+      "source_id": "13",
+      "rating_count": 81491
+    },
+    {
+      "movieId": 318,
+      "title_id": 111,
+      "tmdbId": "278",
+      "imdbId": "0111161",
+      "movielens_title": "Shawshank Redemption, The (1994)",
+      "warehouse_title": "The Shawshank Redemption",
+      "source_id": "278",
+      "rating_count": 81482
+    },
+    {
+      "movieId": 296,
+      "title_id": 209,
+      "tmdbId": "680",
+      "imdbId": "0110912",
+      "movielens_title": "Pulp Fiction (1994)",
+      "warehouse_title": "Pulp Fiction",
+      "source_id": "680",
+      "rating_count": 79672
+    },
+    {
+      "movieId": 593,
+      "title_id": 1146,
+      "tmdbId": "274",
+      "imdbId": "0102926",
+      "movielens_title": "Silence of the Lambs, The (1991)",
+      "warehouse_title": "The Silence of the Lambs",
+      "source_id": "274",
+      "rating_count": 74127
+    },
+    {
+      "movieId": 2571,
+      "title_id": 238,
+      "tmdbId": "603",
+      "imdbId": "0133093",
+      "movielens_title": "Matrix, The (1999)",
+      "warehouse_title": "The Matrix",
+      "source_id": "603",
+      "rating_count": 72674
+    },
+    {
+      "movieId": 260,
+      "title_id": 239,
+      "tmdbId": "11",
+      "imdbId": "0076759",
+      "movielens_title": "Star Wars: Episode IV - A New Hope (1977)",
+      "warehouse_title": "Star Wars",
+      "source_id": "11",
+      "rating_count": 68717
+    },
+    {
+      "movieId": 480,
+      "title_id": 1427,
+      "tmdbId": "329",
+      "imdbId": "0107290",
+      "movielens_title": "Jurassic Park (1993)",
+      "warehouse_title": "Jurassic Park",
+      "source_id": "329",
+      "rating_count": 64144
+    },
+    {
+      "movieId": 527,
+      "title_id": 264,
+      "tmdbId": "424",
+      "imdbId": "0108052",
+      "movielens_title": "Schindler's List (1993)",
+      "warehouse_title": "Schindler's List",
+      "source_id": "424",
+      "rating_count": 60411
+    },
+    {
+      "movieId": 110,
+      "title_id": 1453,
+      "tmdbId": "197",
+      "imdbId": "0112573",
+      "movielens_title": "Braveheart (1995)",
+      "warehouse_title": "Braveheart",
+      "source_id": "197",
+      "rating_count": 59184
+    },
+    {
+      "movieId": 2959,
+      "title_id": 253,
+      "tmdbId": "550",
+      "imdbId": "0137523",
+      "movielens_title": "Fight Club (1999)",
+      "warehouse_title": "Fight Club",
+      "source_id": "550",
+      "rating_count": 58773
+    },
+    {
+      "movieId": 589,
+      "title_id": 1251,
+      "tmdbId": "280",
+      "imdbId": "0103064",
+      "movielens_title": "Terminator 2: Judgment Day (1991)",
+      "warehouse_title": "Terminator 2: Judgment Day",
+      "source_id": "280",
+      "rating_count": 57379
+    },
+    {
+      "movieId": 1196,
+      "title_id": 1133,
+      "tmdbId": "1891",
+      "imdbId": "0080684",
+      "movielens_title": "Star Wars: Episode V - The Empire Strikes Back (1980)",
+      "warehouse_title": "The Empire Strikes Back",
+      "source_id": "1891",
+      "rating_count": 57361
+    },
+    {
+      "movieId": 1,
+      "title_id": 1423,
+      "tmdbId": "862",
+      "imdbId": "0114709",
+      "movielens_title": "Toy Story (1995)",
+      "warehouse_title": "Toy Story",
+      "source_id": "862",
+      "rating_count": 57309
+    },
+    {
+      "movieId": 4993,
+      "title_id": 200,
+      "tmdbId": "120",
+      "imdbId": "0120737",
+      "movielens_title": "Lord of the Rings: The Fellowship of the Ring, The (2001)",
+      "warehouse_title": "The Lord of the Rings: The Fellowship of the Ring",
+      "source_id": "120",
+      "rating_count": 55736
+    },
+    {
+      "movieId": 50,
+      "title_id": 1235,
+      "tmdbId": "629",
+      "imdbId": "0114814",
+      "movielens_title": "Usual Suspects, The (1995)",
+      "warehouse_title": "The Usual Suspects",
+      "source_id": "629",
+      "rating_count": 55366
+    },
+    {
+      "movieId": 1210,
+      "title_id": 1514,
+      "tmdbId": "1892",
+      "imdbId": "0086190",
+      "movielens_title": "Star Wars: Episode VI - Return of the Jedi (1983)",
+      "warehouse_title": "Return of the Jedi",
+      "source_id": "1892",
+      "rating_count": 54917
+    },
+    {
+      "movieId": 1198,
+      "title_id": 1487,
+      "tmdbId": "85",
+      "imdbId": "0082971",
+      "movielens_title": "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark) (1981)",
+      "warehouse_title": "Raiders of the Lost Ark",
+      "source_id": "85",
+      "rating_count": 54675
+    },
+    {
+      "movieId": 2858,
+      "title_id": 1380,
+      "tmdbId": "14",
+      "imdbId": "0169547",
+      "movielens_title": "American Beauty (1999)",
+      "warehouse_title": "American Beauty",
+      "source_id": "14",
+      "rating_count": 53689
+    },
+    {
+      "movieId": 858,
+      "title_id": 170,
+      "tmdbId": "238",
+      "imdbId": "0068646",
+      "movielens_title": "Godfather, The (1972)",
+      "warehouse_title": "The Godfather",
+      "source_id": "238",
+      "rating_count": 52498
+    },
+    {
+      "movieId": 5952,
+      "title_id": 1129,
+      "tmdbId": "121",
+      "imdbId": "0167261",
+      "movielens_title": "Lord of the Rings: The Two Towers, The (2002)",
+      "warehouse_title": "The Lord of the Rings: The Two Towers",
+      "source_id": "121",
+      "rating_count": 51138
+    }
+  ],
+  "bottom20_matched_movies_with_ratings": [
+    {
+      "movieId": 133951,
+      "title_id": 2314,
+      "tmdbId": "118575",
+      "imdbId": "0043587",
+      "movielens_title": "Ginza Cosmetics (1951)",
+      "warehouse_title": "Ginza Cosmetics",
+      "source_id": "118575",
+      "rating_count": 1
+    },
+    {
+      "movieId": 141028,
+      "title_id": 112,
+      "tmdbId": "58008",
+      "imdbId": "0077732",
+      "movielens_title": "L'infermiera di notte (1979)",
+      "warehouse_title": "Night Nurse",
+      "source_id": "58008",
+      "rating_count": 1
+    },
+    {
+      "movieId": 183549,
+      "title_id": 7413,
+      "tmdbId": "203101",
+      "imdbId": "5799076",
+      "movielens_title": "High School of the Dead OVA: Drifters of the Dead (2011)",
+      "warehouse_title": "High School of the Dead: Drifters of the Dead",
+      "source_id": "203101",
+      "rating_count": 1
+    },
+    {
+      "movieId": 192473,
+      "title_id": 7328,
+      "tmdbId": "261470",
+      "imdbId": "3230668",
+      "movielens_title": "Sorry If I Call You Love (2014)",
+      "warehouse_title": "Sorry If I Call You Love",
+      "source_id": "261470",
+      "rating_count": 1
+    },
+    {
+      "movieId": 200908,
+      "title_id": 7116,
+      "tmdbId": "58451",
+      "imdbId": "7672310",
+      "movielens_title": "The Adventures of Pinocchio (1975)",
+      "warehouse_title": "The Adventures of Pinocchio",
+      "source_id": "58451",
+      "rating_count": 1
+    },
+    {
+      "movieId": 204694,
+      "title_id": 7004,
+      "tmdbId": "431693",
+      "imdbId": "5814534",
+      "movielens_title": "Spies in Disguise (2019)",
+      "warehouse_title": "Spies in Disguise",
+      "source_id": "431693",
+      "rating_count": 1
+    },
+    {
+      "movieId": 206419,
+      "title_id": 7217,
+      "tmdbId": "551332",
+      "imdbId": "8404614",
+      "movielens_title": "The Two Popes (2019)",
+      "warehouse_title": "The Two Popes",
+      "source_id": "551332",
+      "rating_count": 1
+    },
+    {
+      "movieId": 206957,
+      "title_id": 7831,
+      "tmdbId": "484751",
+      "imdbId": "7210426",
+      "movielens_title": "Through The Fire (2018)",
+      "warehouse_title": "Through the Fire",
+      "source_id": "484751",
+      "rating_count": 1
+    },
+    {
+      "movieId": 207273,
+      "title_id": 7596,
+      "tmdbId": "570661",
+      "imdbId": "8739752",
+      "movielens_title": "The Collini Case (2019)",
+      "warehouse_title": "The Collini Case",
+      "source_id": "570661",
+      "rating_count": 1
+    },
+    {
+      "movieId": 207313,
+      "title_id": 1618,
+      "tmdbId": "546554",
+      "imdbId": "8946378",
+      "movielens_title": "Knives Out (2019)",
+      "warehouse_title": "Knives Out",
+      "source_id": "546554",
+      "rating_count": 1
+    },
+    {
+      "movieId": 208241,
+      "title_id": 1922,
+      "tmdbId": "573699",
+      "imdbId": "9288776",
+      "movielens_title": "White Snake (2019)",
+      "warehouse_title": "White Snake",
+      "source_id": "573699",
+      "rating_count": 1
+    },
+    {
+      "movieId": 208293,
+      "title_id": 7070,
+      "tmdbId": "507569",
+      "imdbId": "9089294",
+      "movielens_title": "The Seven Deadly Sins: Prisoners of the Sky (2018)",
+      "warehouse_title": "The Seven Deadly Sins: Prisoners of the Sky",
+      "source_id": "507569",
+      "rating_count": 1
+    },
+    {
+      "movieId": 208773,
+      "title_id": 7216,
+      "tmdbId": "586940",
+      "imdbId": "9806192",
+      "movielens_title": "I Lost My Body (2019)",
+      "warehouse_title": "I Lost My Body",
+      "source_id": "586940",
+      "rating_count": 1
+    },
+    {
+      "movieId": 208887,
+      "title_id": 1741,
+      "tmdbId": "579245",
+      "imdbId": "8655470",
+      "movielens_title": "The Specials (2019)",
+      "warehouse_title": "The Specials",
+      "source_id": "579245",
+      "rating_count": 1
+    },
+    {
+      "movieId": 135384,
+      "title_id": 7768,
+      "tmdbId": "38528",
+      "imdbId": "0074520",
+      "movielens_title": "Febbre da Cavallo (1976)",
+      "warehouse_title": "Horse Fever",
+      "source_id": "38528",
+      "rating_count": 2
+    },
+    {
+      "movieId": 187367,
+      "title_id": 2029,
+      "tmdbId": "24160",
+      "imdbId": "0083549",
+      "movielens_title": "My Friends Act II (1982)",
+      "warehouse_title": "My Friends Act II",
+      "source_id": "24160",
+      "rating_count": 2
+    },
+    {
+      "movieId": 203483,
+      "title_id": 7460,
+      "tmdbId": "489418",
+      "imdbId": "7543930",
+      "movielens_title": "In Safe Hands (2018)",
+      "warehouse_title": "In Safe Hands",
+      "source_id": "489418",
+      "rating_count": 2
+    },
+    {
+      "movieId": 204584,
+      "title_id": 8521,
+      "tmdbId": "373226",
+      "imdbId": "3662308",
+      "movielens_title": "Belzebuth (2019)",
+      "warehouse_title": "Belzebuth",
+      "source_id": "373226",
+      "rating_count": 2
+    },
+    {
+      "movieId": 204624,
+      "title_id": 8516,
+      "tmdbId": "421467",
+      "imdbId": "9015178",
+      "movielens_title": "The Return of Godzilla (1984)",
+      "warehouse_title": "The Return of Godzilla",
+      "source_id": "421467",
+      "rating_count": 2
+    },
+    {
+      "movieId": 207347,
+      "title_id": 7294,
+      "tmdbId": "589982",
+      "imdbId": "10204940",
+      "movielens_title": "Spread Your Wings (2019)",
+      "warehouse_title": "Spread Your Wings",
+      "source_id": "589982",
+      "rating_count": 2
+    }
+  ],
+  "outputs": {
+    "json_report": "C:\\Users\\User\\OneDrive\\Documents\\VSCode\\rec-sys\\reports\\ml25m_mapping_report.json",
+    "matched_csv": "C:\\Users\\User\\OneDrive\\Documents\\VSCode\\rec-sys\\reports\\ml25m_mapping_matched.csv",
+    "unmatched_warehouse_movies_csv": "C:\\Users\\User\\OneDrive\\Documents\\VSCode\\rec-sys\\reports\\ml25m_mapping_unmatched_warehouse_movies.csv"
+  },
+  "notes": [
+    "Mapping key: ML-25M links.tmdbId equals dim_titles.source_id.",
+    "Warehouse MOVIE rows are the source of truth; no new movies are imported.",
+    "unmatched_warehouse_movies.csv contains existing warehouse movies that did not match ML-25M."
+  ]
+}

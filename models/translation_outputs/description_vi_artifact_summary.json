@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-05-17T11:44:42.003211+00:00",
+  "input_file": "C:\\Users\\User\\OneDrive\\Documents\\VSCode\\rec-sys\\models\\translation_outputs\\descriptions_vi.jsonl",
+  "output_file": "C:\\Users\\User\\OneDrive\\Documents\\VSCode\\rec-sys\\models\\translation_outputs\\dim_titles_description_vi_artifact.jsonl",
+  "eligible_titles": 9802,
+  "input_translation_records": 775,
+  "artifact_records": 775,
+  "missing_title_ids": [],
+  "skipped_records": 0,
+  "provider_usage": {
+    "Groq": 426,
+    "OpenRouter": 349
+  },
+  "retry_total": 0,
+  "coverage_ratio": 0.079065,
+  "persistence_mode": "artifact_only_no_schema_change"
+}

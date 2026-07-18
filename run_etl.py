@@ -1,13 +1,3 @@
-"""
-run_etl.py
-----------
-Entry point cho ETL pipeline HybridRec.
-
-Chạy:
-    python run_etl.py              # full (mục tiêu 10,000+ records)
-    python run_etl.py --quick      # test nhanh (1 trang mỗi nguồn)
-"""
-
 import argparse
 import sys
 import time
@@ -33,7 +23,6 @@ DB_SCHEMA = Path(__file__).parent / "db" / "schema.sql"
 
 
 def init_schema(engine) -> None:
-    """Chạy schema.sql nếu tables chưa tồn tại."""
     sql = DB_SCHEMA.read_text(encoding="utf-8")
     with engine.begin() as conn:
         conn.execute(text(sql))
@@ -55,14 +44,15 @@ def print_summary(totals: dict) -> None:
     print("━" * 60 + "\n")
 
 
-def main(quick: bool = False) -> None:
+def main(quick: bool = False, daily: bool = False) -> None:
     db_url = os.getenv("POSTGRES_URL")
     if not db_url:
         print("[ERROR] POSTGRES_URL chưa được cấu hình trong .env")
         sys.exit(1)
 
     print("\n" + "━" * 60)
-    print("  HybridRec ETL Pipeline" + (" [QUICK MODE]" if quick else ""))
+    mode_label = " [QUICK MODE]" if quick else " [DAILY MODE]" if daily else ""
+    print("  HybridRec ETL Pipeline" + mode_label)
     print("━" * 60)
 
     # Cấu hình số trang theo mode
@@ -71,6 +61,12 @@ def main(quick: bool = False) -> None:
             pop_movie=1, top_movie=1, up_movie=1,
             pop_tv=1, top_tv=1,
             top_anime=1, airing=1, complete=1, seasons=2,
+        )
+    elif daily:
+        cfg = dict(
+            pop_movie=2, top_movie=2, up_movie=2,
+            pop_tv=2, top_tv=2,
+            top_anime=2, airing=2, complete=2, seasons=4,
         )
     else:
         cfg = dict(
@@ -159,9 +155,14 @@ def main(quick: bool = False) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="HybridRec ETL Pipeline")
-    parser.add_argument(
+    mode_group = parser.add_mutually_exclusive_group()
+    mode_group.add_argument(
         "--quick", action="store_true",
         help="Chạy nhanh với 1 trang mỗi nguồn để test logic"
     )
+    mode_group.add_argument(
+        "--daily", action="store_true",
+        help="Incremental daily metadata refresh with bounded API pages",
+    )
     args = parser.parse_args()
-    main(quick=args.quick)
+    main(quick=args.quick, daily=args.daily)

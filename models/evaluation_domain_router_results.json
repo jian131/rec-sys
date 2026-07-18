@@ -1,0 +1,695 @@
+{
+  "generated_at": "2026-05-30T09:26:35.192456+00:00",
+  "mode": "read_only_domain_router_evaluation_no_db_writes",
+  "config": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "rating_scale": [
+      1,
+      10
+    ],
+    "relevance_threshold": 8.0,
+    "candidate_pool": 500,
+    "max_seeds": 3,
+    "alphas": [
+      0.3,
+      0.5,
+      0.6,
+      0.7
+    ],
+    "sample_users": null,
+    "sample_ratings": null,
+    "model_paths": {
+      "anime": "C:\\Users\\User\\OneDrive\\Documents\\VSCode\\rec-sys\\models\\model_weights\\svd_anime.pkl",
+      "movie": "C:\\Users\\User\\OneDrive\\Documents\\VSCode\\rec-sys\\models\\model_weights\\svd_movie.pkl"
+    }
+  },
+  "previous_cohort_results": {
+    "generated_at": "2026-05-30T09:04:36.095722+00:00",
+    "mode": "read_only_db_cohort_evaluation_no_data_load_no_schema_change",
+    "config": {
+      "test_size": 0.2,
+      "random_state": 42,
+      "rating_scale": [
+        1,
+        10
+      ],
+      "relevance_threshold": 8.0,
+      "candidate_pool": 500,
+      "max_seeds": 3,
+      "alphas": [
+        0.3,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "max_users": null,
+      "svd": {
+        "n_factors": 80,
+        "n_epochs": 80,
+        "lr_all": 0.004,
+        "reg_all": 0.1
+      }
+    },
+    "overall_data": {
+      "ratings": 2000000,
+      "users": 55468,
+      "rated_titles": 4872,
+      "train_ratings": 1600000,
+      "test_ratings": 400000
+    },
+    "previous_global_evaluation": {
+      "source": "C:\\Users\\User\\OneDrive\\Documents\\VSCode\\rec-sys\\models\\evaluation_results.json",
+      "generated_at": "2026-05-30T08:39:49.666205+00:00",
+      "ratings": 2000000,
+      "test_ratings": 400000,
+      "svd_rmse": 1.4026677827642824,
+      "svd_mae": 1.0401991573195537,
+      "best_hybrid_alpha": 0.7,
+      "best_hybrid_precision_at_10": 0.03956569834551751,
+      "best_hybrid_coverage": 0.4046857260811229
+    },
+    "historical_milestones": [
+      {
+        "milestone": "Before MovieLens",
+        "svd_rmse": 1.168,
+        "svd_mae": 0.8779,
+        "baseline_rmse": 1.2549,
+        "baseline_mae": 0.9593,
+        "best_hybrid_precision_at_10": 0.0587,
+        "best_hybrid_coverage": 0.1409
+      },
+      {
+        "milestone": "After MovieLens small",
+        "svd_rmse": 1.1941,
+        "svd_mae": 0.8947,
+        "baseline_rmse": 1.2765,
+        "baseline_mae": 0.9731,
+        "best_hybrid_precision_at_10": 0.0573,
+        "best_hybrid_coverage": 0.2177
+      },
+      {
+        "milestone": "After ML-25M filtered",
+        "svd_rmse": 1.4027,
+        "svd_mae": 1.0402,
+        "baseline_rmse": 1.4757,
+        "baseline_mae": 1.1094,
+        "best_hybrid_precision_at_10": 0.0396,
+        "best_hybrid_coverage": 0.4047
+      }
+    ],
+    "cohorts": [
+      {
+        "key": "mal_anime",
+        "label": "MAL / Anime",
+        "description": "Users mal_user_% and titles ANIME",
+        "data": {
+          "ratings": 1000000,
+          "users": 28613,
+          "rated_titles": 2503,
+          "test_ratings": 199886,
+          "test_users": 24116,
+          "test_titles": 2270,
+          "train_ratings_total_split": 1600000
+        },
+        "ranking": {
+          "eligible_relevance_users": 22977,
+          "sampled_users": 22977,
+          "skipped_no_train_seed": 408,
+          "skipped_no_candidates": 0,
+          "candidate_titles": 3001,
+          "candidate_pool": 500,
+          "max_seeds": 3,
+          "evaluated_users": 22569
+        },
+        "methods": [
+          {
+            "method": "SVD Only",
+            "rmse": 1.167202136558445,
+            "mae": 0.8776523427480301,
+            "precision_at_5": null,
+            "precision_at_10": null,
+            "coverage": null,
+            "test_users": 24116,
+            "test_titles": 2270,
+            "test_ratings": 199886
+          },
+          {
+            "method": "Content-Based Only",
+            "rmse": null,
+            "mae": null,
+            "precision_at_5": 0.06109264920909212,
+            "precision_at_10": 0.03708183791926979,
+            "coverage": 0.7517494168610463,
+            "evaluated_users": 22569,
+            "unique_recommended_titles": 2256
+          },
+          {
+            "method": "Hybrid alpha=0.3",
+            "rmse": null,
+            "mae": null,
+            "precision_at_5": 0.07041517125260313,
+            "precision_at_10": 0.051313748947671586,
+            "coverage": 0.6134621792735755,
+            "alpha": 0.3,
+            "evaluated_users": 22569,
+            "unique_recommended_titles": 1841
+          },
+          {
+            "method": "Hybrid alpha=0.5",
+            "rmse": null,
+            "mae": null,
+            "precision_at_5": 0.08199743010323896,
+            "precision_at_10": 0.06282068323806991,
+            "coverage": 0.45318227257580806,
+            "alpha": 0.5,
+            "evaluated_users": 22569,
+            "unique_recommended_titles": 1360
+          },
+          {
+            "method": "Hybrid alpha=0.6",
+            "rmse": null,
+            "mae": null,
+            "precision_at_5": 0.08718153219017236,
+            "precision_at_10": 0.06708759803269972,
+            "coverage": 0.39786737754081974,
+            "alpha": 0.6,
+            "evaluated_users": 22569,
+            "unique_recommended_titles": 1194
+          },
+          {
+            "method": "Hybrid alpha=0.7",
+            "rmse": null,
+            "mae": null,
+            "precision_at_5": 0.09393415747263946,
+            "precision_at_10": 0.07062342150737738,
+            "coverage": 0.35188270576474506,
+            "alpha": 0.7,
+            "evaluated_users": 22569,
+            "unique_recommended_titles": 1056
+          }
+        ],
+        "best_hybrid": {
+          "alpha": 0.7,
+          "precision_at_10": 0.07062342150737738,
+          "precision_at_5": 0.09393415747263946,
+          "coverage": 0.35188270576474506,
+          "evaluated_users": 22569
+        }
+      },
+      {
+        "key": "ml25m_movie",
+        "label": "ML-25M / Movie",
+        "description": "Users ml25m_user_% and titles MOVIE",
+        "data": {
+          "ratings": 1000000,
+          "users": 26855,
+          "rated_titles": 2369,
+          "test_ratings": 200114,
+          "test_users": 21832,
+          "test_titles": 2249,
+          "train_ratings_total_split": 1600000
+        },
+        "ranking": {
+          "eligible_relevance_users": 19319,
+          "sampled_users": 19319,
+          "skipped_no_train_seed": 304,
+          "skipped_no_candidates": 0,
+          "candidate_titles": 3849,
+          "candidate_pool": 500,
+          "max_seeds": 3,
+          "evaluated_users": 19015
+        },
+        "methods": [
+          {
+            "method": "SVD Only",
+            "rmse": 1.603715545435343,
+            "mae": 1.2025607740852151,
+            "precision_at_5": null,
+            "precision_at_10": null,
+            "coverage": null,
+            "test_users": 21832,
+            "test_titles": 2249,
+            "test_ratings": 200114
+          },
+          {
+            "method": "Content-Based Only",
+            "rmse": null,
+            "mae": null,
+            "precision_at_5": 0.01326321325269524,
+            "precision_at_10": 0.00889297922692611,
+            "coverage": 0.8630813198233307,
+            "evaluated_users": 19015,
+            "unique_recommended_titles": 3322
+          },
+          {
+            "method": "Hybrid alpha=0.3",
+            "rmse": null,
+            "mae": null,
+            "precision_at_5": 0.016576387062845123,
+            "precision_at_10": 0.01209045490402314,
+            "coverage": 0.8849051701740712,
+            "alpha": 0.3,
+            "evaluated_users": 19015,
+            "unique_recommended_titles": 3406
+          },
+          {
+            "method": "Hybrid alpha=0.5",
+            "rmse": null,
+            "mae": null,
+            "precision_at_5": 0.020646857743886405,
+            "precision_at_10": 0.015855903234288718,
+            "coverage": 0.7900753442452585,
+            "alpha": 0.5,
+            "evaluated_users": 19015,
+            "unique_recommended_titles": 3041
+          },
+          {
+            "method": "Hybrid alpha=0.6",
+            "rmse": null,
+            "mae": null,
+            "precision_at_5": 0.021530370759926375,
+            "precision_at_10": 0.016602682093084405,
+            "coverage": 0.6806962847492856,
+            "alpha": 0.6,
+            "evaluated_users": 19015,
+            "unique_recommended_titles": 2620
+          },
+          {
+            "method": "Hybrid alpha=0.7",
+            "rmse": null,
+            "mae": null,
+            "precision_at_5": 0.02202471732842493,
+            "precision_at_10": 0.017002366552721537,
+            "coverage": 0.5985970381917382,
+            "alpha": 0.7,
+            "evaluated_users": 19015,
+            "unique_recommended_titles": 2304
+          }
+        ],
+        "best_hybrid": {
+          "alpha": 0.7,
+          "precision_at_10": 0.017002366552721537,
+          "precision_at_5": 0.02202471732842493,
+          "coverage": 0.5985970381917382,
+          "evaluated_users": 19015
+        }
+      },
+      {
+        "key": "global_mixed",
+        "label": "Global mixed",
+        "description": "All users and all rated titles",
+        "data": {
+          "ratings": 2000000,
+          "users": 55468,
+          "rated_titles": 4872,
+          "test_ratings": 400000,
+          "test_users": 45948,
+          "test_titles": 4519,
+          "train_ratings_total_split": 1600000
+        },
+        "ranking": {
+          "eligible_relevance_users": 42296,
+          "sampled_users": 42296,
+          "skipped_no_train_seed": 712,
+          "skipped_no_candidates": 0,
+          "candidate_titles": 9689,
+          "candidate_pool": 500,
+          "max_seeds": 3,
+          "evaluated_users": 41584
+        },
+        "methods": [
+          {
+            "method": "SVD Only",
+            "rmse": 1.4026677827642824,
+            "mae": 1.0401991573195537,
+            "precision_at_5": null,
+            "precision_at_10": null,
+            "coverage": null,
+            "test_users": 45948,
+            "test_titles": 4519,
+            "test_ratings": 400000
+          },
+          {
+            "method": "Content-Based Only",
+            "rmse": null,
+            "mae": null,
+            "precision_at_5": 0.0323056944978838,
+            "precision_at_10": 0.021306271642939592,
+            "coverage": 0.7147280421096088,
+            "evaluated_users": 41584,
+            "unique_recommended_titles": 6925
+          },
+          {
+            "method": "Hybrid alpha=0.3",
+            "rmse": null,
+            "mae": null,
+            "precision_at_5": 0.03654290111581378,
+            "precision_at_10": 0.024915833012697192,
+            "coverage": 0.6950149654247084,
+            "alpha": 0.3,
+            "evaluated_users": 41584,
+            "unique_recommended_titles": 6734
+          },
+          {
+            "method": "Hybrid alpha=0.5",
+            "rmse": null,
+            "mae": null,
+            "precision_at_5": 0.042348018468641786,
+            "precision_at_10": 0.03174297806848788,
+            "coverage": 0.5724016926411394,
+            "alpha": 0.5,
+            "evaluated_users": 41584,
+            "unique_recommended_titles": 5546
+          },
+          {
+            "method": "Hybrid alpha=0.6",
+            "rmse": null,
+            "mae": null,
+            "precision_at_5": 0.04669103501346672,
+            "precision_at_10": 0.03574932666410158,
+            "coverage": 0.4821963050882444,
+            "alpha": 0.6,
+            "evaluated_users": 41584,
+            "unique_recommended_titles": 4672
+          },
+          {
+            "method": "Hybrid alpha=0.7",
+            "rmse": null,
+            "mae": null,
+            "precision_at_5": 0.05301558291650635,
+            "precision_at_10": 0.03956569834551751,
+            "coverage": 0.4046857260811229,
+            "alpha": 0.7,
+            "evaluated_users": 41584,
+            "unique_recommended_titles": 3921
+          }
+        ],
+        "best_hybrid": {
+          "alpha": 0.7,
+          "precision_at_10": 0.03956569834551751,
+          "precision_at_5": 0.05301558291650635,
+          "coverage": 0.4046857260811229,
+          "evaluated_users": 41584
+        }
+      }
+    ],
+    "interpretation": {
+      "global_metric_drop_reason": "MAL and ML-25M users are disjoint user spaces with different item domains, rating distributions, and catalog density. Global metrics mix both domains.",
+      "coverage_increase_reason": "ML-25M adds real movie interactions for existing movie titles, increasing the number of catalog titles that can be recommended at least once.",
+      "recommended_next_step": "Report anime-only, movie-only, and combined metrics separately."
+    }
+  },
+  "cohorts": [
+    {
+      "key": "anime",
+      "label": "Anime / MAL",
+      "model_path": "C:\\Users\\User\\OneDrive\\Documents\\VSCode\\rec-sys\\models\\model_weights\\svd_anime.pkl",
+      "data": {
+        "ratings": 1000000,
+        "users": 28613,
+        "rated_titles": 2503,
+        "train_ratings": 800000,
+        "test_ratings": 200000,
+        "test_users": 24145,
+        "test_titles": 2267
+      },
+      "ranking": {
+        "eligible_relevance_users": 22984,
+        "sampled_users": 22984,
+        "skipped_no_train_seed": 393,
+        "skipped_no_candidates": 0,
+        "candidate_titles": 3001
+      },
+      "methods": [
+        {
+          "method": "SVD Only",
+          "rmse": 1.1680323575362461,
+          "mae": 0.8778936213895023,
+          "precision_at_5": null,
+          "precision_at_10": null,
+          "coverage": null,
+          "test_ratings": 200000,
+          "test_users": 24145,
+          "test_titles": 2267
+        },
+        {
+          "method": "Content-Based Only",
+          "rmse": null,
+          "mae": null,
+          "precision_at_5": 0.06193616927094861,
+          "precision_at_10": 0.03739542295604444,
+          "coverage": 0.7507497500833056,
+          "evaluated_users": 22591,
+          "unique_recommended_titles": 2253
+        },
+        {
+          "method": "Hybrid alpha=0.3",
+          "rmse": null,
+          "mae": null,
+          "precision_at_5": 0.07007215262715241,
+          "precision_at_10": 0.04943118941171263,
+          "coverage": 0.6214595134955015,
+          "alpha": 0.3,
+          "evaluated_users": 22591,
+          "unique_recommended_titles": 1865
+        },
+        {
+          "method": "Hybrid alpha=0.5",
+          "rmse": null,
+          "mae": null,
+          "precision_at_5": 0.0796688946925767,
+          "precision_at_10": 0.05980700278872117,
+          "coverage": 0.46017994001999335,
+          "alpha": 0.5,
+          "evaluated_users": 22591,
+          "unique_recommended_titles": 1381
+        },
+        {
+          "method": "Hybrid alpha=0.6",
+          "rmse": null,
+          "mae": null,
+          "precision_at_5": 0.08387410915851445,
+          "precision_at_10": 0.06361382851578062,
+          "coverage": 0.39786737754081974,
+          "alpha": 0.6,
+          "evaluated_users": 22591,
+          "unique_recommended_titles": 1194
+        },
+        {
+          "method": "Hybrid alpha=0.7",
+          "rmse": null,
+          "mae": null,
+          "precision_at_5": 0.08892921960072596,
+          "precision_at_10": 0.06729228453809039,
+          "coverage": 0.35288237254248583,
+          "alpha": 0.7,
+          "evaluated_users": 22591,
+          "unique_recommended_titles": 1059
+        }
+      ],
+      "best_hybrid": {
+        "alpha": 0.7,
+        "precision_at_10": 0.06729228453809039,
+        "precision_at_5": 0.08892921960072596,
+        "coverage": 0.35288237254248583,
+        "evaluated_users": 22591
+      }
+    },
+    {
+      "key": "movie",
+      "label": "Movie / ML-25M",
+      "model_path": "C:\\Users\\User\\OneDrive\\Documents\\VSCode\\rec-sys\\models\\model_weights\\svd_movie.pkl",
+      "data": {
+        "ratings": 1000000,
+        "users": 26855,
+        "rated_titles": 2369,
+        "train_ratings": 800000,
+        "test_ratings": 200000,
+        "test_users": 21895,
+        "test_titles": 2233
+      },
+      "ranking": {
+        "eligible_relevance_users": 19359,
+        "sampled_users": 19359,
+        "skipped_no_train_seed": 316,
+        "skipped_no_candidates": 0,
+        "candidate_titles": 3849
+      },
+      "methods": [
+        {
+          "method": "SVD Only",
+          "rmse": 1.6001629851698422,
+          "mae": 1.1999068778500912,
+          "precision_at_5": null,
+          "precision_at_10": null,
+          "coverage": null,
+          "test_ratings": 200000,
+          "test_users": 21895,
+          "test_titles": 2233
+        },
+        {
+          "method": "Content-Based Only",
+          "rmse": null,
+          "mae": null,
+          "precision_at_5": 0.013726828755973324,
+          "precision_at_10": 0.008927164837473087,
+          "coverage": 0.8659392049883087,
+          "evaluated_users": 19043,
+          "unique_recommended_titles": 3333
+        },
+        {
+          "method": "Hybrid alpha=0.3",
+          "rmse": null,
+          "mae": null,
+          "precision_at_5": 0.017255684503492096,
+          "precision_at_10": 0.012477025678727091,
+          "coverage": 0.8752922837100545,
+          "alpha": 0.3,
+          "evaluated_users": 19043,
+          "unique_recommended_titles": 3369
+        },
+        {
+          "method": "Hybrid alpha=0.5",
+          "rmse": null,
+          "mae": null,
+          "precision_at_5": 0.02142519560993541,
+          "precision_at_10": 0.016042640340282518,
+          "coverage": 0.7461678358015069,
+          "alpha": 0.5,
+          "evaluated_users": 19043,
+          "unique_recommended_titles": 2872
+        },
+        {
+          "method": "Hybrid alpha=0.6",
+          "rmse": null,
+          "mae": null,
+          "precision_at_5": 0.022317912093682717,
+          "precision_at_10": 0.017155910308249752,
+          "coverage": 0.6489997401922577,
+          "alpha": 0.6,
+          "evaluated_users": 19043,
+          "unique_recommended_titles": 2498
+        },
+        {
+          "method": "Hybrid alpha=0.7",
+          "rmse": null,
+          "mae": null,
+          "precision_at_5": 0.02274851651525495,
+          "precision_at_10": 0.017397468886204904,
+          "coverage": 0.5832683813977656,
+          "alpha": 0.7,
+          "evaluated_users": 19043,
+          "unique_recommended_titles": 2245
+        }
+      ],
+      "best_hybrid": {
+        "alpha": 0.7,
+        "precision_at_10": 0.017397468886204904,
+        "precision_at_5": 0.02274851651525495,
+        "coverage": 0.5832683813977656,
+        "evaluated_users": 19043
+      }
+    },
+    {
+      "key": "global_router",
+      "label": "Global / Domain Router",
+      "description": "Anime users use anime SVD; movie users use movie SVD; no forced cross-domain SVD.",
+      "data": {
+        "ratings": 2000000,
+        "users": 55468,
+        "rated_titles": 4872,
+        "train_ratings": 1600000,
+        "test_ratings": 400000,
+        "test_users": 46040,
+        "test_titles": 4500
+      },
+      "ranking": {
+        "eligible_relevance_users": 42343,
+        "sampled_users": 42343,
+        "skipped_no_train_seed": 709,
+        "skipped_no_candidates": 0,
+        "candidate_titles": 9689,
+        "candidate_pool": null
+      },
+      "methods": [
+        {
+          "method": "SVD Only",
+          "rmse": 1.4008606581954077,
+          "mae": 1.0389002496197968,
+          "precision_at_5": null,
+          "precision_at_10": null,
+          "coverage": null,
+          "test_ratings": 400000,
+          "test_users": 46040,
+          "test_titles": 4500
+        },
+        {
+          "method": "Content-Based Only",
+          "rmse": null,
+          "mae": null,
+          "precision_at_5": 0.0398856703655666,
+          "precision_at_10": 0.024374309458615556,
+          "coverage": 0.5765300856641552,
+          "evaluated_users": 41634,
+          "unique_recommended_titles": 5586
+        },
+        {
+          "method": "Hybrid alpha=0.3",
+          "rmse": null,
+          "mae": null,
+          "precision_at_5": 0.045914396887159536,
+          "precision_at_10": 0.032528702502762165,
+          "coverage": 0.5402002270616163,
+          "alpha": 0.3,
+          "evaluated_users": 41634,
+          "unique_recommended_titles": 5234
+        },
+        {
+          "method": "Hybrid alpha=0.5",
+          "rmse": null,
+          "mae": null,
+          "precision_at_5": 0.053028774559254456,
+          "precision_at_10": 0.03978959504251333,
+          "coverage": 0.438951388172154,
+          "alpha": 0.5,
+          "evaluated_users": 41634,
+          "unique_recommended_titles": 4253
+        },
+        {
+          "method": "Hybrid alpha=0.6",
+          "rmse": null,
+          "mae": null,
+          "precision_at_5": 0.05571888360474612,
+          "precision_at_10": 0.042364413700341066,
+          "coverage": 0.3810506760243575,
+          "alpha": 0.6,
+          "evaluated_users": 41634,
+          "unique_recommended_titles": 3692
+        },
+        {
+          "method": "Hybrid alpha=0.7",
+          "rmse": null,
+          "mae": null,
+          "precision_at_5": 0.0586587884901763,
+          "precision_at_10": 0.04447086515828409,
+          "coverage": 0.34100526370110434,
+          "alpha": 0.7,
+          "evaluated_users": 41634,
+          "unique_recommended_titles": 3304
+        }
+      ],
+      "best_hybrid": {
+        "alpha": 0.7,
+        "precision_at_10": 0.04447086515828409,
+        "precision_at_5": 0.0586587884901763,
+        "coverage": 0.34100526370110434,
+        "evaluated_users": 41634
+      }
+    }
+  ],
+  "interpretation": {
+    "architecture": "Separate SVD models per domain plus content fallback for cross-domain/cold-start.",
+    "global_metric_note": "Global/router aggregates anime and movie domain results without forcing cross-domain SVD."
+  }
+}

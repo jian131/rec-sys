@@ -1,10 +1,3 @@
-"""
-etl/extract_tmdb.py
--------------------
-Thu thập phim phổ biến (MOVIE) và TV show phổ biến (TV_SHOW) từ TMDB API.
-Trả về list raw dict chưa qua transform.
-"""
-
 import os
 import time
 
@@ -22,7 +15,6 @@ def _build_headers() -> dict:
 
 
 def _fetch_page(url: str, headers: dict, params: dict, retries: int = 3) -> list:
-    """Gọi một trang API với retry khi gặp lỗi mạng hoặc 5xx."""
     for attempt in range(1, retries + 1):
         try:
             r = requests.get(url, headers=headers, params=params, timeout=15)
@@ -41,7 +33,6 @@ def _fetch_page(url: str, headers: dict, params: dict, retries: int = 3) -> list
 
 
 def fetch_popular_movies(pages: int = 10) -> list[dict]:
-    """Fetch popular movies từ TMDB, tối đa `pages` trang."""
     headers = _build_headers()
     results = []
     print(f"  [TMDB] Bắt đầu fetch {pages} trang phim...")
@@ -58,7 +49,6 @@ def fetch_popular_movies(pages: int = 10) -> list[dict]:
 
 
 def fetch_popular_tv(pages: int = 10) -> list[dict]:
-    """Fetch popular TV shows từ TMDB, tối đa `pages` trang."""
     headers = _build_headers()
     results = []
     print(f"  [TMDB] Bắt đầu fetch {pages} trang TV show...")
@@ -75,7 +65,6 @@ def fetch_popular_tv(pages: int = 10) -> list[dict]:
 
 
 def fetch_top_rated_movies(pages: int = 50) -> list[dict]:
-    """Fetch top-rated movies từ TMDB."""
     headers = _build_headers()
     results = []
     print(f"  [TMDB] Bắt đầu fetch {pages} trang top-rated movies...")
@@ -92,7 +81,6 @@ def fetch_top_rated_movies(pages: int = 50) -> list[dict]:
 
 
 def fetch_upcoming_movies(pages: int = 20) -> list[dict]:
-    """Fetch upcoming movies từ TMDB."""
     headers = _build_headers()
     results = []
     print(f"  [TMDB] Bắt đầu fetch {pages} trang upcoming movies...")
@@ -109,7 +97,6 @@ def fetch_upcoming_movies(pages: int = 20) -> list[dict]:
 
 
 def fetch_top_rated_tv(pages: int = 50) -> list[dict]:
-    """Fetch top-rated TV shows từ TMDB."""
     headers = _build_headers()
     results = []
     print(f"  [TMDB] Bắt đầu fetch {pages} trang top-rated TV...")
@@ -126,7 +113,6 @@ def fetch_top_rated_tv(pages: int = 50) -> list[dict]:
 
 
 def fetch_now_playing_movies(pages: int = 30) -> list[dict]:
-    """Fetch now playing movies từ TMDB."""
     headers = _build_headers()
     results = []
     print(f"  [TMDB] Bắt đầu fetch {pages} trang now playing movies...")
@@ -146,7 +132,6 @@ def fetch_now_playing_movies(pages: int = 30) -> list[dict]:
 
 
 def fetch_on_air_tv(pages: int = 30) -> list[dict]:
-    """Fetch TV shows đang phát sóng từ TMDB."""
     headers = _build_headers()
     results = []
     print(f"  [TMDB] Bắt đầu fetch {pages} trang on-air TV...")

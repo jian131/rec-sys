@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-05-30T09:14:49.049199+00:00",
+  "train_script": "models/train_domain_svds.py",
+  "mode": "read_only_db_domain_specific_svd_training",
+  "random_state": 42,
+  "test_size": 0.2,
+  "rating_scale": [
+    1,
+    10
+  ],
+  "sample_size": null,
+  "hyperparameters": {
+    "n_factors": 80,
+    "n_epochs": 80,
+    "lr_all": 0.004,
+    "reg_all": 0.1
+  },
+  "domains": {
+    "anime": {
+      "domain": "anime",
+      "label": "Anime / MAL",
+      "user_prefix": "mal_user_",
+      "title_type": "ANIME",
+      "ratings_count": 1000000,
+      "users_count": 28613,
+      "titles_count": 2503,
+      "train_ratings": 800000,
+      "test_ratings": 200000,
+      "rmse": 1.1680323575362572,
+      "mae": 0.8778936213894919,
+      "baseline": null,
+      "model_path": "C:\\Users\\User\\OneDrive\\Documents\\VSCode\\rec-sys\\models\\model_weights\\svd_anime.pkl"
+    },
+    "movie": {
+      "domain": "movie",
+      "label": "Movie / ML-25M",
+      "user_prefix": "ml25m_user_",
+      "title_type": "MOVIE",
+      "ratings_count": 1000000,
+      "users_count": 26855,
+      "titles_count": 2369,
+      "train_ratings": 800000,
+      "test_ratings": 200000,
+      "rmse": 1.6001629851698334,
+      "mae": 1.1999068778500992,
+      "baseline": null,
+      "model_path": "C:\\Users\\User\\OneDrive\\Documents\\VSCode\\rec-sys\\models\\model_weights\\svd_movie.pkl"
+    }
+  }
+}

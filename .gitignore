@@ -1,69 +1,90 @@
-# ─── Python ───────────────────────────────────────────────────
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
-*.pyo
-*.pyd
-.Python
-
-# ─── Virtual environments ─────────────────────────────────────
-.venv/
-venv/
-env/
-ENV/
-.env.bak
-
-# ─── Bảo mật: KHÔNG BAO GIỜ commit file này ──────────────────
-.env
-
-# ─── Distribution / packaging ────────────────────────────────
-dist/
-build/
-*.egg-info/
-*.egg
-.eggs/
-
-# ─── Testing & coverage ──────────────────────────────────────
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .coverage
 htmlcov/
 .tox/
 
-# ─── Jupyter Notebooks ────────────────────────────────────────
-.ipynb_checkpoints/
-*.ipynb
+# Virtual environments
+.venv/
+.venv312/
+venv/
+env/
+ENV/
 
-# ─── Models & data (thường quá lớn để commit) ────────────────
-models/*.pkl
-models/*.joblib
-models/*.npz
-data/
+# Build artifacts
+.build/
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# Logs
+*.log
+logs/
+reports/pipeline_status.json
+reports/pipeline_runs/
+reports/.pipeline.lock
+nul
+
+# Backups
+backups/
+*.dump
+*.backup
+*.bak
+
+# Data artifacts
+data/raw/
+data/external/
+data/processed/
 *.csv
 *.parquet
+*.zip
 *.db
 *.duckdb
 
-# ─── Logs ────────────────────────────────────────────────────
-*.log
-logs/
+# Model artifacts
+models/model_weights/
+*.pkl
+*.npy
+*.npz
+*.pt
+*.bin
+*.joblib
 
-# ─── IDE / Editor ─────────────────────────────────────────────
-.vscode/settings.json
+# LLM/generated large artifacts
+models/translation_outputs/*.log
+models/translation_outputs/*checkpoint*.json
+models/translation_outputs/*pid
+models/translation_outputs/descriptions_vi.jsonl
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
 .idea/
 *.swp
 *.swo
 *~
 
-# ─── OS ───────────────────────────────────────────────────────
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# ─── Speckit scratch files ────────────────────────────────────
+# Speckit scratch files
 _MConverter.eu_*.md
-# ─── Speckit / VS Code agent framework (không thuộc đồ án) ──────────
-.specify/
-specs/
+
+# Speckit / assistant generated GitHub helper files
 .github/agents/
 .github/prompts/
-.vscode/

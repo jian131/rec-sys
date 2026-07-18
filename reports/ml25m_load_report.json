@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-05-30T08:40:30.436055+00:00",
+  "mode": "EXECUTE",
+  "config": {
+    "ml25m_dir": "C:\\Users\\User\\OneDrive\\Documents\\VSCode\\rec-sys\\data\\raw\\ml-25m",
+    "limit": 1000000,
+    "chunk_size": 100000,
+    "max_ratings_per_movie": 1000,
+    "namespace": "ml25m_user_{userId}"
+  },
+  "matched_warehouse_movies": 2414,
+  "scanned_ratings_rows": 4600000,
+  "mappable_ratings_before_caps": 2305610,
+  "selected_mappable_ratings": 1000000,
+  "distinct_users": 26855,
+  "distinct_movies": 2370,
+  "estimated_insert_rows": null,
+  "inserted_users": 26855,
+  "inserted_dates": 4323,
+  "inserted_fact_ratings": 1000000,
+  "skipped_existing": 0,
+  "skipped_source_duplicates": 3,
+  "skipped_by_movie_cap": 1273651,
+  "rating_score_stats_expected_or_loaded": {
+    "min": 1.0,
+    "max": 10.0,
+    "avg": 7.592799
+  },
+  "final_counts": {
+    "fact_ratings_total": 2000000,
+    "ml_user_small_count": 0,
+    "ml25m_user_count": 26855,
+    "ratings_by_title_type": [
+      {
+        "title_type": "ANIME",
+        "rating_count": 1000000
+      },
+      {
+        "title_type": "MOVIE",
+        "rating_count": 1000000
+      }
+    ],
+    "ml25m_rating_score_stats": {
+      "min": 1.0,
+      "max": 10.0,
+      "avg": 7.5928
+    }
+  },
+  "idempotency_dry_run_report": "C:\\Users\\User\\OneDrive\\Documents\\VSCode\\rec-sys\\reports\\ml25m_idempotency_dry_run_report.json"
+}

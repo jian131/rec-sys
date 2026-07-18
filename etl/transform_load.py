@@ -1,10 +1,3 @@
-"""
-etl/transform_load.py
----------------------
-Nhận raw data từ extract scripts, normalize về dim_titles schema,
-rồi upsert vào PostgreSQL bằng INSERT ... ON CONFLICT DO UPDATE.
-"""
-
 import json
 from datetime import date
 from typing import Literal
@@ -17,10 +10,7 @@ POSTER_BASE = "https://image.tmdb.org/t/p/w500"
 TitleType = Literal["MOVIE", "TV_SHOW", "ANIME"]
 
 
-# ─── Normalize ───────────────────────────────────────────────────────────────
-
 def _safe_date(value: str | None) -> date | None:
-    """Parse YYYY-MM-DD string thành date object, trả None nếu lỗi."""
     if not value:
         return None
     try:
@@ -76,8 +66,6 @@ def normalize_jikan_anime(raw: dict) -> dict:
     }
 
 
-# ─── Load ────────────────────────────────────────────────────────────────────
-
 _UPSERT_SQL = text("""
     INSERT INTO dim_titles
         (source_id, title_type, primary_title, genres,
@@ -100,13 +88,8 @@ def transform_and_load(
     raw_data: list[dict],
     title_type: TitleType,
 ) -> dict:
-    """
-    Transform raw data và load vào dim_titles.
-    Trả về {"fetched": N, "transformed": M, "loaded": Z}.
-    """
     fetched = len(raw_data)
 
-    # Transform
     normalizers = {
         "MOVIE":   normalize_tmdb_movie,
         "TV_SHOW": normalize_tmdb_tv,
@@ -123,7 +106,6 @@ def transform_and_load(
 
     transformed = len(rows)
 
-    # Load trong một transaction
     loaded = 0
     with engine.begin() as conn:
         for row in rows:

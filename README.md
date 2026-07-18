@@ -1,149 +1,272 @@
 # HybridRec
 
-**Ứng dụng trí tuệ nhân tạo xây dựng hệ thống gợi ý phim và anime theo sở thích người dùng**
+HybridRec là đồ án hệ thống gợi ý phim và anime theo sở thích người dùng. Project hiện đã hoàn tất stabilization, persistence closeout, FastAPI MVP và Streamlit MVP. README này mô tả trạng thái triển khai thực tế hiện tại, không phải bản đề xuất ban đầu.
 
-Đồ án tốt nghiệp — Đại học Thủy Lợi, Khoa Công nghệ thông tin
-Sinh viên: **Phạm Năng Ân** (2251161935) · GVHD: ThS. Vũ Thành Vinh
+## Current Status
 
----
+- Warehouse PostgreSQL đang dùng unified star schema: `dim_titles`, `dim_users`, `dim_dates`, `fact_ratings`.
+- `dim_titles.title_type` phân biệt `MOVIE`, `TV_SHOW`, và `ANIME`; không có schema vật lý tách `dim_movie` và `dim_anime`.
+- Interaction data hiện có `2,000,000` ratings: `1,000,000` MAL/anime ratings và `1,000,000` ML-25M/movie ratings.
+- Metadata đến từ TMDB/Jikan và được vá missing metadata trước giai đoạn modeling.
+- Vietnamese descriptions đã được persist một phần: `title_descriptions_vi=775` trên `9802` title đủ điều kiện.
+- Evaluation artifacts đã persist vào `evaluation_runs=6`.
+- Stable recommender path là `models/domain_router_recommender.py`.
+- FastAPI MVP nằm ở `api/main.py`.
+- Streamlit MVP nằm ở `app/streamlit_app.py`.
+- Candidate generation vẫn là experiment-only và không được promote vào production router.
 
-## Kiến trúc hệ thống (v2.0.0)
+## Architecture
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        HybridRec                            │
-│                                                             │
-│  Nguồn dữ liệu          ETL Pipeline         Warehouse     │
-│  ┌──────────┐           ┌──────────────┐     ┌──────────┐  │
-│  │ TMDB API │──────────▶│extract_tmdb  │────▶│          │  │
-│  └──────────┘           └──────────────┘     │ Star     │  │
-│  ┌──────────┐           ┌──────────────┐     │ Schema   │  │
-│  │Jikan API │──────────▶│extract_jikan │────▶│          │  │
-│  └──────────┘           └──────────────┘     │PostgreSQL│  │
-│                         ┌──────────────┐     │+ DuckDB  │  │
-│                         │transform_load│────▶│          │  │
-│  ┌──────────┐           └──────────────┘     └────┬─────┘  │
-│  │Gemini API│──────────▶ description_vi            │        │
-│  └──────────┘                                      │        │
-│                                             ┌──────▼─────┐  │
-│  Lập lịch: n8n              Models          │  FastAPI   │  │
-│  ┌──────────┐           ┌──────────────┐   └──────┬─────┘  │
-│  │   n8n    │──trigger─▶│ SVD (Collab) │          │        │
-│  └──────────┘           │TF-IDF+Cosine │   ┌──────▼─────┐  │
-│                         │ (Content-CB) │   │ Streamlit  │  │
-│                         └──────────────┘   │ Dashboard  │  │
-│                                             └────────────┘  │
-│  Triển khai: Docker Compose                                  │
-└─────────────────────────────────────────────────────────────┘
-```
-
-### Stack kỹ thuật
-
-| Thành phần              | Công nghệ                          |
-| ----------------------- | ---------------------------------- |
-| Ngôn ngữ                | Python ≥ 3.11                      |
-| ETL / Transform         | Pandas ≥ 2.0 (vectorized)          |
-| OLTP Storage            | PostgreSQL ≥ 15                    |
-| OLAP / Analytics        | DuckDB ≥ 0.10                      |
-| Collaborative Filtering | Surprise · SVD                     |
-| Content-Based Filtering | scikit-learn · TF-IDF + Cosine     |
-| LLM (mô tả tiếng Việt)  | Gemini API (`google-generativeai`) |
-| Scheduler               | n8n                                |
-| REST API                | FastAPI ≥ 0.110                    |
-| Dashboard               | Streamlit ≥ 1.30                   |
-| Container               | Docker Compose ≥ 2.20              |
-| Testing                 | pytest                             |
-| Nguồn dữ liệu           | TMDB API v3 · Jikan API v4         |
-
-### Lược đồ hình sao (Star Schema)
-
-```
-                    dim_date
-                       │
-dim_user ──── fact_ratings ──── dim_movie ──── dim_genre
-                       │
-                   dim_anime ──── dim_genre
+```text
+TMDB/Jikan metadata
+MAL ratings + ML-25M ratings
+        |
+        v
+ETL scripts
+        |
+        v
+PostgreSQL warehouse
+  - dim_titles
+  - dim_users
+  - dim_dates
+  - fact_ratings
+  - title_descriptions_vi
+  - evaluation_runs
+  - dim_titles_with_description_vi view
+        |
+        v
+Recommendation layer
+  - domain SVD models
+  - TF-IDF content engine
+  - domain router
+        |
+        v
+FastAPI
+        |
+        v
+Streamlit dashboard
 ```
 
-**Fact**: `fact_ratings`
-**Dimensions**: `dim_movie`, `dim_anime`, `dim_user`, `dim_date`, `dim_genre`
-**Support**: `llm_metadata`, `etl_checkpoints`, `etl_staging_*`
+The system does not rely on external API calls during the demo. LLM translation and ETL are offline/background workflows and should not be run during defense.
 
----
+## Data & Warehouse
 
-## Cấu trúc thư mục
+Current verified data state:
 
-```
-rec-sys/
-├── exploration/          # Khảo sát API (Tuần 1-2)
-│   └── api_test.py
-├── etl/                  # ETL pipeline (Tuần 3-4)
-│   ├── extract_tmdb.py
-│   ├── extract_jikan.py
-│   └── transform_load.py
-├── models/               # Huấn luyện mô hình (Tuần 6-8)
-│   ├── train_svd.py
-│   └── build_tfidf.py
-├── api/                  # FastAPI backend (Tuần 10-11)
-│   └── main.py
-├── app/                  # Streamlit dashboard (Tuần 10-11)
-│   └── ui.py
-├── specs/                # Đặc tả tính năng
-│   ├── 001-hybridrec-tong-the-spec/
-│   └── 002-api-survey-spec/
-├── docker-compose.yml
-├── .env                  # Không commit — xem .env.example
-└── requirements.txt
-```
+| Object | Count / Status |
+|---|---:|
+| `dim_titles` | `10004` |
+| `fact_ratings` | `2000000` |
+| `title_descriptions_vi` | `775` |
+| `evaluation_runs` | `6` |
+| `dim_titles_with_description_vi` | exists |
 
----
+Warehouse design:
 
-## Cài đặt nhanh
+- `dim_titles`: unified title dimension for movies, TV shows, and anime.
+- `dim_users`: user dimension with source-specific namespacing.
+- `dim_dates`: date dimension.
+- `fact_ratings`: user-title interaction fact table.
+- `title_descriptions_vi`: additive persistence table for translated Vietnamese descriptions.
+- `evaluation_runs`: persisted evaluation artifacts.
 
-```bash
-# 1. Clone
-git clone git@github.com:j1an3/rec-sys.git
-cd rec-sys
+User namespaces:
 
-# 2. Tạo môi trường ảo
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-# source .venv/bin/activate     # Linux/macOS
+- `mal_user_*`: MAL/anime users.
+- `ml25m_user_*`: MovieLens/ML-25M movie users.
 
-# 3. Cài thư viện
-pip install -r requirements.txt
+This prevents ID collisions and keeps cohort evaluation explainable.
 
-# 4. Cấu hình biến môi trường
-copy .env.example .env          # rồi điền token vào .env
+## Recommender System
+
+Stable MVP path:
+
+```text
+user_key or seed title_id
+-> infer domain
+-> anime/movie domain SVD when collaborative signal is available
+-> TF-IDF content similarity and popularity fallback for cold-start/similar-title flows
+-> ranked recommendations
 ```
 
-### Chạy khảo sát API (Tuần 1-2)
+Main files:
 
-```bash
-python exploration/api_test.py
+- `models/domain_router_recommender.py`: stable recommender entry point.
+- `models/content_engine.py`: TF-IDF over title, genres, and synopsis.
+- `models/model_weights/svd_anime.pkl`: anime/MAL SVD artifact.
+- `models/model_weights/svd_movie.pkl`: movie/ML-25M SVD artifact.
+- `models/evaluation_domain_router_results.json`: domain-router evaluation artifact.
+- `models/evaluation_candidate_generation_full.json`: candidate-generation experiment artifact.
+
+T012 remains a research/reporting item because plain SVD does not meet the original `RMSE < 1.0` target, but this is no longer an MVP blocker. The defended demo uses the domain-router recommender and cohort metrics.
+
+## API & Streamlit Demo
+
+FastAPI endpoints:
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /health` | API health check without DB/model dependency |
+| `GET /status` | Warehouse counts, model status, candidate-generation status |
+| `GET /pipeline/status` | Latest daily pipeline status and schedule |
+| `GET /search?q=...` | Title search |
+| `GET /onboarding/candidates` | Session-only cold-start titles for a new user to rate |
+| `GET /recommend/user/{user_key}` | Personalized recommendations |
+| `GET /recommend/similar/{title_id}` | Similar title recommendations |
+| `POST /recommend/onboarding` | Session-only cold-start recommendations from temporary onboarding ratings |
+| `GET /metrics` | Persisted evaluation run summaries |
+
+Streamlit tabs:
+
+- Overview
+- New User Demo
+- Recommend by User
+- Similar Titles
+- Search
+- Metrics
+
+New User Demo is read-only and session-only. It does not create users, insert ratings, train a model, or write database rows. It builds a temporary content profile from titles the user rates in the UI, then recommends similar titles with a light popularity prior.
+
+Use `.venv312` for API/UI because the stable recommender artifacts depend on `scikit-surprise` under Python 3.12.
+
+## Evaluation Summary
+
+Domain-router evaluation:
+
+| Cohort | RMSE | MAE | Best Hybrid P@10 | Coverage |
+|---|---:|---:|---:|---:|
+| Anime / MAL | `1.1680` | `0.8779` | `0.0673` | `35.29%` |
+| Movie / ML-25M | `1.6002` | `1.1999` | `0.0174` | `58.33%` |
+| Global / Domain Router | `1.4009` | `1.0389` | `0.0445` | `34.10%` |
+
+Ranking metrics sample:
+
+| Cohort | P@10 | NDCG@10 | HitRate@10 | Coverage |
+|---|---:|---:|---:|---:|
+| Anime / MAL | `0.0771` | `0.1742` | `0.5224` | `20.06%` |
+| Movie / ML-25M | `0.0244` | `0.0447` | `0.1780` | `43.80%` |
+| Global / Router | `0.0507` | `0.1094` | `0.3501` | `23.61%` |
+
+Interpretation:
+
+- RMSE/MAE measure rating prediction quality.
+- P@10 is strict because it requires exact held-out top-N matches in sparse data.
+- NDCG@10 and HitRate@10 are better supporting metrics for ranking quality.
+- Coverage is important because a recommender that only returns a narrow set of popular titles is less useful for a catalog demo.
+
+## Candidate Generation Experiment
+
+Candidate generation was validated but not promoted:
+
+| Cohort | Stable P@10 | Candidate P@10 | Stable Coverage | Candidate Coverage |
+|---|---:|---:|---:|---:|
+| Anime / MAL | `0.0673` | `0.1193` | `35.29%` | `12.23%` |
+| Movie / ML-25M | `0.0174` | `0.0278` | `58.33%` | `21.23%` |
+| Global | `0.0445` | `0.0735` | `34.10%` | `12.22%` |
+
+Decision: `NOT PROMOTED`.
+
+Reason: P@10 improves, but global coverage drops by `-21.88%`, which is too large for a balanced production MVP. It is kept as future work or optional precision-mode research.
+
+## Run Commands
+
+Start full Docker demo stack:
+
+```powershell
+docker compose up -d --build
+docker compose ps
 ```
 
----
+Run tests:
 
-## Tiến độ thực hiện
+```powershell
+.venv312\Scripts\python.exe -m pytest tests
+.venv312\Scripts\python.exe scripts\safe_check.py
+```
 
-| Tuần  | Thời gian          | Nội dung                                                             | Trạng thái      |
-| ----- | ------------------ | -------------------------------------------------------------------- | --------------- |
-| 1–2   | 23/03 – 05/04/2026 | Phân tích yêu cầu, khảo sát API (TMDB + Jikan), thiết kế Star Schema | ✅ Hoàn thành   |
-| 3–4   | 06/04 – 19/04/2026 | Xây dựng ETL pipeline, nạp dữ liệu vào warehouse                     | ⬜ Chưa bắt đầu |
-| 5     | 20/04 – 26/04/2026 | Cấu hình n8n scheduler, xử lý lỗi và retry tự động                   | ⬜ Chưa bắt đầu |
-| 6–8   | 27/04 – 17/05/2026 | Xây dựng & huấn luyện mô hình gợi ý kết hợp                          | ⬜ Chưa bắt đầu |
-| 9     | 18/05 – 24/05/2026 | Tích hợp Gemini API sinh mô tả tiếng Việt                            | ⬜ Chưa bắt đầu |
-| 10–11 | 25/05 – 07/06/2026 | Phát triển FastAPI + Streamlit dashboard                             | ⬜ Chưa bắt đầu |
-| 12–13 | 08/06 – 21/06/2026 | Đánh giá & so sánh 3 phương pháp gợi ý, hoàn thiện hệ thống          | ⬜ Chưa bắt đầu |
-| 14    | 22/06 – 28/06/2026 | Viết báo cáo, chuẩn bị slide bảo vệ                                  | ⬜ Chưa bắt đầu |
+Docker demo services:
 
----
+```text
+FastAPI:   http://127.0.0.1:8000
+Streamlit: http://127.0.0.1:8501
+pgAdmin:   http://127.0.0.1:5050
+n8n:       http://127.0.0.1:5678
+```
 
-## Tài liệu tham khảo
+Local non-Docker fallback:
 
-- Harper & Konstan (2015). _The MovieLens Datasets_. ACM TIIS.
-- Koren, Bell & Volinsky (2009). _Matrix Factorization Techniques for Recommender Systems_. IEEE Computer.
-- He et al. (2017). _Neural Collaborative Filtering_. WWW 2017.
-- [TMDB API Documentation](https://developer.themoviedb.org/docs)
-- [Jikan API Documentation](https://docs.api.jikan.moe/)
+```powershell
+.venv312\Scripts\python.exe -m uvicorn api.main:app --reload --host 127.0.0.1 --port 8000
+.venv312\Scripts\python.exe -m streamlit run app\streamlit_app.py
+```
+
+Useful API URLs:
+
+```text
+http://127.0.0.1:8000/health
+http://127.0.0.1:8000/status
+http://127.0.0.1:8000/pipeline/status
+http://127.0.0.1:8000/search?q=naruto&limit=5
+http://127.0.0.1:8000/onboarding/candidates?domain=mixed&limit=10
+http://127.0.0.1:8000/recommend/user/mal_user_6642?top_n=10
+http://127.0.0.1:8000/recommend/user/ml25m_user_1?top_n=10
+http://127.0.0.1:8000/recommend/similar/1?top_n=10
+http://127.0.0.1:8000/metrics
+```
+
+Streamlit URL:
+
+```text
+http://localhost:8501
+```
+
+## Safety Notes
+
+Do not run these during demo/defense:
+
+```powershell
+python run_etl.py
+python etl\load_movielens25m_existing_movies.py --execute
+python models\train_svd.py
+python models\train_domain_svds.py
+python models\batch_translate_descriptions.py
+docker compose down -v
+```
+
+Safe demo path:
+
+- API/UI are read-only.
+- `/health` does not require DB/model.
+- `/recommend/*` lazy-loads model artifacts, so the first request can be slower.
+- Do not expose `.env` or API keys.
+- Do not modify DB during defense.
+
+## Thesis Defense Notes
+
+Useful defense docs:
+
+- `docs/DEMO_SCRIPT.md`: scripted demo order and talking points.
+- `docs/DEFENSE_QA.md`: expected Q&A.
+- `docs/METRIC_JUSTIFICATION.md`: metric explanation for thesis/report.
+- `docs/DEFENSE_NOTES.md`: short technical defense summary.
+- `reports/api_streamlit_mvp_report.md`: API/UI MVP validation.
+- `reports/persistence_closeout_report.md`: persistence closeout.
+- `reports/domain_router_evaluation_report.md`: domain-router evaluation.
+- `reports/candidate_generation_full_report.md`: candidate-generation promotion decision.
+- `reports/ranking_metrics_report.md`: ranking metrics guidance.
+
+Recommended defense position:
+
+> The original metric targets were ambitious for sparse, disjoint-domain public datasets. The project reports RMSE/MAE honestly, adds cohort evaluation, and uses ranking metrics such as NDCG@10, HitRate@10, and Coverage to give a more complete assessment of recommendation quality.
+
+## Historical Proposal Notes
+
+The early proposal mentioned some components as planned architecture, including separate `dim_movie`/`dim_anime` tables, DuckDB analytics, Gemini-only translation, and `app/ui.py`. The implemented system differs intentionally:
+
+- Physical warehouse uses unified `dim_titles` instead of separate movie/anime dimensions.
+- DuckDB is not part of the current implemented runtime path.
+- LLM translation uses a Groq/Gemini/OpenRouter fallback router, not Gemini-only.
+- The Streamlit app is `app/streamlit_app.py`.
+- Candidate generation is validated as an experiment but is not promoted.
+
+These historical notes are kept only to explain proposal evolution. The current implementation truth is the architecture described above.

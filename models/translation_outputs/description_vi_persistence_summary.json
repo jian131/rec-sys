@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-07-04T19:07:14.497340+00:00",
+  "mode": "execute",
+  "input_file": "/app/models/translation_outputs/descriptions_vi.jsonl",
+  "migration_path": "/app/db/migrations/20260530_add_llm_and_evaluation_tracking.sql",
+  "records_read": 800,
+  "normalized_records": 800,
+  "matched_title_ids": 800,
+  "inserted": 25,
+  "updated": 775,
+  "skipped": 0,
+  "errors": 0,
+  "provider_usage": {
+    "Groq": 451,
+    "OpenRouter": 349
+  },
+  "execute_required_for_db_write": false
+}
